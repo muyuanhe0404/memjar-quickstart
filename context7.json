@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Memjar",
+  "description": "Memjar is a memory API for AI agents: store and recall long-term notes with keyword and tag search via a plain REST API or an MCP server (remember, recall, forget).",
+  "excludeFolders": [
+    ".github"
+  ],
+  "rules": [
+    "Base URL is https://memjar.online; read MEMJAR_BASE_URL and MEMJAR_API_KEY (mj_live_...) from the environment and send Authorization: Bearer <key> on every call except GET /v1/health and POST /v1/agent-signup.",
+    "There is no official SDK: use plain HTTP (POST/GET /v1/memories, GET/DELETE /v1/memories/{id}); there is no update call, so delete and re-create to change a memory.",
+    "Search is keyword and tag only, not semantic: every word in q must appear, so keep queries to 1-3 words, filter with tag, and read error.fix on every error."
+  ]
+}
